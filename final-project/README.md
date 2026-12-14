@@ -28,7 +28,7 @@ This repository contains the project plan, code prototypes, laser-cut patterns, 
 9. When the star reaches the target position, the OLED displays `Complete!` and the speaker plays the full version of “Jingle Bells.”
 10. The rotary encoder controls playback volume.
 
-1. Updated project plan
+## 1. Updated project plan
 
 ### Big idea
 
@@ -37,6 +37,13 @@ The original concept connected piano notes with colors and screen graphics. Afte
 The project asks the user to interact with several physical affordances rather than watching a screen: place Santa, press illuminated ornaments, turn a volume knob, and move a mechanical star. The small OLED provides instructions but is not the main experience.
 
 Team responsibilities and final contributions are documented in the **Team Contributions** section at the end of this README.
+
+### How the project changed
+
+1. **Visual piano:** The first prototype used seven keyboard keys, Pygame graphics, colors, and short notes.
+2. **Browser holiday scenes:** The second prototype connected Raspberry Pi sensors to a browser interface and played three Christmas songs.
+3. **Physical redesign:** Instructor feedback indicated that the experience depended too heavily on the screen. We replaced the browser as the main interaction with a laser-cut tree, illuminated ornament buttons, a removable Santa figure, a moving star, and physical audio controls.
+4. **Final musical-memory experience:** The OLED became a small instruction display, while the meaningful actions happen through physical objects and controls.
 
 ### Updated timeline
 
@@ -80,7 +87,9 @@ The completed project is a physical device rather than only a visual interface. 
 | Rotary encoder | Adjusts audio volume. |
 | USB speaker | Plays notes and the final Christmas song. |
 
-The demonstration video will be linked in [`docs/VIDEO.md`](docs/VIDEO.md).
+The demonstration video 
+https://youtube.com/shorts/kpcBLmYHt90?feature=share
+
 
 ### System architecture
 
