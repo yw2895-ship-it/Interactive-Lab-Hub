@@ -82,22 +82,22 @@ The completed project is a physical device rather than only a visual interface. 
 
 The demonstration video will be linked in [`docs/VIDEO.md`](docs/VIDEO.md).
 
-### System architecture
+System architecture
 
 ```text
-3D-printed Santa
-        |
-        v
-APDS-9960 proximity sensor --------+
-                                   |
-Four illuminated Qwiic buttons ----+----> Raspberry Pi ----> OLED instructions
-                                   |             |
-SparkFun Qwiic Joystick -----------+             +---------> Button lights
-                                   |             |
-Rotary encoder --------------------+             +---------> USB speaker
-                                                 |
-                                                 +---------> Servo-driven star
+Four Qwiic Buttons --------+
+                           |
+Qwiic OLED ----------------+
+                           |
+SparkFun Qwiic Joystick ---+---- Qwiic / I²C bus ----> Raspberry Pi
+                           |                              |        |
+Qwiic Rotary Encoder ------+                              |        |
+                           |                              |        +---- GPIO control ----> Servo-driven star
+APDS-9960 Proximity Sensor +                              |
+                                                          +------------- USB -----------> USB speaker
 ```
+
+The four Qwiic Buttons, OLED, SparkFun Qwiic Joystick, Qwiic Rotary Encoder, and APDS-9960 proximity sensor share the Qwiic/I²C connection to the Raspberry Pi. The USB speaker connects to the Raspberry Pi separately through USB. The servo-driven star also connects separately: the Raspberry Pi sends its control signal through a GPIO pin, while the servo uses a suitable 5 V power connection with a shared ground.
 
 The Raspberry Pi runs the interaction as a state machine. The user must complete each physical stage before the next stage becomes available:
 
