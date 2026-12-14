@@ -66,7 +66,7 @@ Team responsibilities and final contributions are documented in the **Team Contr
 - [9 g micro servo](docs/images/process/05-micro-servo.jpg)
 - [USB speaker](docs/images/process/07-usb-speaker.jpg)
 - [Integrated Qwiic wiring test](docs/images/process/06-integrated-qwiic-bench-test.jpg)
-- 3 mm sheet material for the tree and enclosure
+- [3 mm sheet material for the tree, enclosure, and star](laser_cut/README.md)
 - Screws, spacers, hot glue, paint, and decorative paper
 - 3D-printed Santa figure
 
