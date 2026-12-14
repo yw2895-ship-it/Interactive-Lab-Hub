@@ -119,32 +119,87 @@ WAIT_FOR_SANTA → SHOW_SEQUENCE → USER_INPUT → MOVE_STAR → COMPLETE
 
 This structure prevents accidental inputs from skipping the activity and makes the OLED prompts correspond to the current physical action.
 
-## 3. How to run the project
+## 3. How to Run
 
-1. Connect the four Qwiic Buttons, OLED, APDS-9960, joystick, rotary encoder, servo, and USB speaker to the Raspberry Pi.
-2. Power the servo from a regulated 5 V supply and connect the servo ground to Raspberry Pi ground.
-3. Enable I²C on the Raspberry Pi and confirm the connected devices with:
+The main program is [`chromakeys_final.py`](src/chromakeys_final.py).
 
-   ```bash
-   i2cdetect -y 1
-   ```
+### Hardware Setup
 
-4. Create and activate the Python environment:
+Connect the following components to the Raspberry Pi:
 
-   ```bash
-   python3 -m venv chromakeys-env
-   source chromakeys-env/bin/activate
-   pip install -r requirements.txt
-   ```
+- Four SparkFun Qwiic Buttons
+- SparkFun Qwiic OLED display
+- SparkFun Qwiic Joystick
+- Qwiic rotary encoder
+- APDS-9960 proximity sensor
+- Servo HAT and 9 g micro servo
+- USB speaker
 
-5. Run the final integrated program:
+The servo uses an external regulated 5 V power supply. The external power supply and Raspberry Pi must share a common ground.
 
-   ```bash
-   python src/chromakeys_final.py
-   ```
+### Prepare the Python Environment
 
-6. Place Santa on the marked position and follow the OLED instructions.
+Open a terminal on the Raspberry Pi and enter the project folder:
 
+```bash
+cd ~/Interactive-Lab-Hub/final-project
+```
+
+Create a Python virtual environment and install the required libraries:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+### Test Individual Components
+
+Test the USB speaker:
+
+```bash
+.venv/bin/python -u src/chromakeys_final.py --audio-test
+```
+
+Test the servo:
+
+```bash
+.venv/bin/python -u src/chromakeys_final.py --servo-test
+```
+
+Test the APDS-9960 proximity sensor:
+
+```bash
+.venv/bin/python -u src/chromakeys_final.py --proximity-test
+```
+
+Test the OLED display and input controls:
+
+```bash
+.venv/bin/python -u src/chromakeys_final.py --oled-test --encoder seesaw
+```
+
+### Run the Complete Project
+
+```bash
+.venv/bin/python -u src/chromakeys_final.py \
+  --servo-channel 0 \
+  --home 0 \
+  --top 180 \
+  --near 50 \
+  --far 45 \
+  --encoder seesaw
+```
+
+### Calibration Notes
+
+- `--home` sets the servo’s starting position.
+- `--top` sets the star’s final target position.
+- `--near` is the proximity value used to detect the Santa figure.
+- `--far` is the value used to determine when Santa has been removed.
+- The `--home` and `--top` values must be different.
+- Adjust these values if the star or proximity detection does not work correctly.
+- The program generates the musical notes internally, so separate MP3 files are not required.
+- Press `Ctrl+C` to stop the program safely.
 
 ## 4. Reflection
 
