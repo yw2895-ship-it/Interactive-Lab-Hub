@@ -4,6 +4,8 @@
 **Members:** Yilin Wu (`yw2895`), Bowei Huang (`bh654`), Shenye Wang (`sw2486`)
 
 ChromaKeys is a tabletop interactive Christmas tree that turns a short musical-memory activity into a physical holiday installation. A user places a small 3D-printed Santa on the base to activate the system, follows a four-note sequence using illuminated ornament buttons, and then moves a star with a joystick. Completing the sequence and positioning the star correctly unlocks a full Christmas song.
+![Uploading 5653295538e3d4bc43274e1d0c570eae.jpg…]()
+
 
 This repository contains the project plan, code prototypes, laser-cut patterns, 3D-print files, fabrication notes, and the final video checklist needed to reproduce the project.
 
