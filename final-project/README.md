@@ -1,7 +1,11 @@
 # ChromaKeys — Interactive Christmas Music Tree
 
 **Team:** Visual Piano Team  
-**Members:** Yilin Wu (`yw2895`), Bowei Huang (`bh654`), Shenye Wang (`sw2486`)
+**Members:** Yilin Wu (`yw2895`) https://github.com/yw2895-ship-it/Interactive-Lab-Hub/final-project/README.md
+
+Bowei Huang (`bh654`) https://github.com/bh654-dev/Interactive-Lab-Hub/blob/Fall2026/final-project/README.md
+
+Shenye Wang (`sw2486`) https://github.com/sw2486-hub/Interactive-Lab-Hub/blob/Fall2026/final-project/README.md
 
 ChromaKeys is a tabletop interactive Christmas tree that turns a short musical-memory activity into a physical holiday installation. A user places a small 3D-printed Santa on the base to activate the system, follows a four-note sequence using illuminated ornament buttons, and then moves a star with a joystick. Completing the sequence and positioning the star correctly unlocks a full Christmas song.
 
