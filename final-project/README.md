@@ -82,7 +82,12 @@ The completed project is a physical device rather than only a visual interface. 
 
 The demonstration video will be linked in [`docs/VIDEO.md`](docs/VIDEO.md).
 
-System architecture
+### System architecture
+
+
+<img width="1198" height="749" alt="截屏2026-12-14 02 18 15" src="https://github.com/user-attachments/assets/7cbb74e2-872e-4634-a844-0c3aa5857502" />
+
+
 
 ```text
 Four Qwiic Buttons --------+
