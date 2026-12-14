@@ -57,18 +57,16 @@ Team responsibilities and final contributions are documented in the **Team Contr
 
 ### Parts needed
 
-- Raspberry Pi
-- SparkFun Qwiic Joystick
-- Qwiic rotary encoder
-- Four SparkFun Qwiic Buttons with built-in LEDs
-- APDS-9960 proximity/gesture/color sensor
-- SparkFun Qwiic OLED display, 0.91 inch, 128 × 32
-- 9 g micro servo
-- USB speaker
-- Qwiic cables, jumper wires, breadboard or distribution board
-- External regulated 5 V supply for the servo
+- [Raspberry Pi](docs/images/process/01-raspberry-pi-hardware-test.jpg)
+- [SparkFun Qwiic Joystick](docs/images/process/09-qwiic-joystick.jpg)
+- [Qwiic rotary encoder](docs/images/process/08-rotary-encoder.jpg)
+- [Four SparkFun Qwiic Buttons with built-in LEDs](docs/images/process/10-qwiic-button.jpg)
+- [APDS-9960 proximity/gesture/color sensor](docs/images/process/04-apds9960-sensor.jpg)
+- [SparkFun Qwiic OLED display, 0.91 inch, 128 × 32](docs/images/process/03-qwiic-oled.jpg)
+- [9 g micro servo](docs/images/process/05-micro-servo.jpg)
+- [USB speaker](docs/images/process/07-usb-speaker.jpg)
+- [Integrated Qwiic wiring test](docs/images/process/06-integrated-qwiic-bench-test.jpg)
 - 3 mm sheet material for the tree and enclosure
-- Acrylic for the `ChromaKeys` nameplate
 - Screws, spacers, hot glue, paint, and decorative paper
 - 3D-printed Santa figure
 
