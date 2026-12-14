@@ -5,9 +5,9 @@
 
 ChromaKeys is a tabletop interactive Christmas tree that turns a short musical-memory activity into a physical holiday installation. A user places a small 3D-printed Santa on the base to activate the system, follows a four-note sequence using illuminated ornament buttons, and then moves a star with a joystick. Completing the sequence and positioning the star correctly unlocks a full Christmas song.
 
-<img width="825" height="1006" alt="5653295538e3d4bc43274e1d0c570eae" src="https://github.com/user-attachments/assets/bb8b591b-ffbb-499d-9b18-4adf8660c607" />
-
 This repository contains the project plan, code prototypes, laser-cut patterns, 3D-print files, fabrication notes, and the final video checklist needed to reproduce the project.
+
+<img width="825" height="1006" alt="5653295538e3d4bc43274e1d0c570eae" src="https://github.com/user-attachments/assets/bb8b591b-ffbb-499d-9b18-4adf8660c607" />
 
 
 ## Interaction Storyboard
@@ -28,7 +28,7 @@ This repository contains the project plan, code prototypes, laser-cut patterns, 
 9. When the star reaches the target position, the OLED displays `Complete!` and the speaker plays the full version of “Jingle Bells.”
 10. The rotary encoder controls playback volume.
 
-## 1. Updated project plan
+1. Updated project plan
 
 ### Big idea
 
@@ -36,13 +36,7 @@ The original concept connected piano notes with colors and screen graphics. Afte
 
 The project asks the user to interact with several physical affordances rather than watching a screen: place Santa, press illuminated ornaments, turn a volume knob, and move a mechanical star. The small OLED provides instructions but is not the main experience.
 
-### Team responsibilities
-
-- **Yilin Wu:** Raspberry Pi integration, button input, audio playback, hardware testing, and documentation.
-- **Bowei Huang:** interaction design, OLED feedback, joystick/servo integration, visual design, and documentation.
-- **Shenye Wang:** sensor integration, enclosure fabrication, laser cutting/3D printing, assembly, testing, and documentation.
-
-All members participate in wiring, programming, debugging, fabrication, playtesting, and final presentation preparation.
+Team responsibilities and final contributions are documented in the **Team Contributions** section at the end of this README.
 
 ### Updated timeline
 
@@ -71,16 +65,6 @@ All members participate in wiring, programming, debugging, fabrication, playtest
 - Screws, spacers, hot glue, paint, and decorative paper
 - 3D-printed Santa figure
 
-### Fall-back plan
-
-If the complete experience cannot be integrated in time, the minimum functioning version will retain the core physical interaction:
-
-- Santa activates the system.
-- Four ornament buttons play four notes and illuminate.
-- The OLED displays the required order.
-- Correctly completing the four-note sequence plays “Jingle Bells.”
-
-If servo calibration is unreliable, the star may move through a fixed safe range without target-position detection. If Santa detection is unreliable under changing room light, the start threshold can be recalibrated or replaced temporarily with a manual start button. The project remains usable without the earlier browser interface.
 
 ## 2. Functioning project
 
@@ -98,9 +82,81 @@ The completed project is a physical device rather than only a visual interface. 
 
 The demonstration video will be linked in [`docs/VIDEO.md`](docs/VIDEO.md).
 
+### System architecture
+
+```text
+3D-printed Santa
+        |
+        v
+APDS-9960 proximity sensor --------+
+                                   |
+Four illuminated Qwiic buttons ----+----> Raspberry Pi ----> OLED instructions
+                                   |             |
+SparkFun Qwiic Joystick -----------+             +---------> Button lights
+                                   |             |
+Rotary encoder --------------------+             +---------> USB speaker
+                                                 |
+                                                 +---------> Servo-driven star
+```
+
+The Raspberry Pi runs the interaction as a state machine. The user must complete each physical stage before the next stage becomes available:
+
+```text
+WAIT_FOR_SANTA → SHOW_SEQUENCE → USER_INPUT → MOVE_STAR → COMPLETE
+```
+
+This structure prevents accidental inputs from skipping the activity and makes the OLED prompts correspond to the current physical action.
+
+### How to run the project
+
+1. Connect the four Qwiic Buttons, OLED, APDS-9960, joystick, rotary encoder, servo, and USB speaker to the Raspberry Pi.
+2. Power the servo from a regulated 5 V supply and connect the servo ground to Raspberry Pi ground.
+3. Enable I²C on the Raspberry Pi and confirm the connected devices with:
+
+   ```bash
+   i2cdetect -y 1
+   ```
+
+4. Create and activate the Python environment:
+
+   ```bash
+   python3 -m venv chromakeys-env
+   source chromakeys-env/bin/activate
+   pip install -r requirements.txt
+   ```
+
+5. Run the final integrated program:
+
+   ```bash
+   python src/chromakeys_final.py
+   ```
+
+6. Place Santa on the marked position and follow the OLED instructions.
+
+Detailed wiring, calibration, and assembly information is in [`docs/BUILD_AND_RECREATE.md`](docs/BUILD_AND_RECREATE.md).
+
 ## 3. Documentation of the design process
 
 See [`docs/DESIGN_PROCESS.md`](docs/DESIGN_PROCESS.md) for the design history, major changes, testing observations, and decisions.
+
+### Main design changes
+
+1. **Visual piano:** The first prototype used seven keyboard keys, Pygame graphics, colors, and short notes.
+2. **Browser holiday scenes:** The second prototype connected Raspberry Pi sensors to a browser interface and played three Christmas songs.
+3. **Physical redesign:** Instructor feedback indicated that the experience depended too heavily on the screen. We replaced the browser as the main interaction with a laser-cut tree, illuminated ornament buttons, a removable Santa figure, a moving star, and physical audio controls.
+4. **Final musical-memory experience:** The OLED became a small instruction display, while the meaningful actions happen through physical objects and controls.
+
+### Fabrication
+
+The tree uses two laser-cut layers separated by spacers so that buttons, screws, Qwiic cables, and the OLED can fit between the front and back panels. The base uses finger-jointed panels and houses the Raspberry Pi, speaker connection, rotary encoder, joystick wiring, and sensor cables. The star is attached to a 9 g servo, and Santa is a small 3D-printed removable object.
+
+Add final photographs here before submission:
+
+```markdown
+![Finished ChromaKeys tree](docs/images/finished-tree.jpg)
+![Internal wiring](docs/images/internal-wiring.jpg)
+![User testing the project](docs/images/user-test.jpg)
+```
 
 ## 4. Archive and recreation guide
 
@@ -114,7 +170,7 @@ See [`docs/DESIGN_PROCESS.md`](docs/DESIGN_PROCESS.md) for the design history, m
 
 The files currently archived in `outputs/` include the early visual-piano program, the browser-interface prototype, and the standalone servo/joystick test. Before final submission, copy the **final integrated Raspberry Pi program** from the Pi into `src/chromakeys_final.py` and copy the final audio file into `audio/`. Do not submit only the early browser prototype as the final code.
 
-## 5. Video demonstrating testing
+## 5. Testing plan
 
 The video must show a complete, uninterrupted test:
 
@@ -128,15 +184,65 @@ The video must show a complete, uninterrupted test:
 8. Show the completion message and final song playback.
 9. Turn the encoder to demonstrate volume adjustment.
 
-Add the final video link to [`docs/VIDEO.md`](docs/VIDEO.md).
+## 6. User testing
 
-## Repository submission checklist
+The final documentation should include at least one test with someone who is not on the project team. During the test, the participant should receive only the instructions shown on the OLED. Record whether the participant can:
 
-- [ ] Final integrated source code copied from the Raspberry Pi
-- [ ] Required audio file added to `audio/`
-- [ ] Final wiring photograph added to `docs/images/`
-- [ ] Finished exterior photograph added to `docs/images/`
-- [ ] Testing video uploaded and linked
-- [ ] GitHub repository is accessible to the instructor
-- [ ] Each team member has a copy in their individual lab GitHub repository
-- [ ] Each team member submits their own GitHub link
+- understand where to place Santa;
+- repeat the displayed four-button sequence;
+- recognize correct and incorrect button feedback;
+- understand that the joystick controls the star;
+- discover the rotary encoder's volume function;
+- complete the activity without verbal help.
+
+After testing, replace this paragraph with the participant's observations, any confusion they experienced, and the changes made in response. Do not report a test that has not actually been conducted.
+
+## 7. Reflection
+
+### What worked well
+
+The redesign connects digital logic to visible physical feedback. Each stage has a clear object or control: Santa starts the experience, illuminated ornaments create the melody, the joystick moves the star, and the speaker provides the final reward. The small OLED supports the interaction without becoming its main focus.
+
+### Main challenges
+
+- Fitting Qwiic Buttons, cables, screws, and the OLED between two tree layers.
+- Calibrating Santa detection for different room lighting conditions.
+- Supplying stable power to the servo without resetting the Raspberry Pi.
+- Preventing joystick noise from making the servo jitter.
+- Keeping audio playback responsive while reading several inputs.
+- Redesigning the enclosure repeatedly as component measurements changed.
+
+### What we would improve
+
+With more time, we would add automatic sensor calibration, smoother servo movement, clearer engraved control labels, improved cable management, and additional musical sequences. We would also conduct more playtesting with users unfamiliar with the project and use their feedback to refine the OLED instructions and physical affordances.
+
+## 8. Final Demonstration Video
+
+**Video link:** [ChromaKeys final demonstration](https://youtu.be/peXTJU50uk4)
+
+The video demonstrates the finished physical interaction, including Santa detection, the four-note memory sequence, illuminated button feedback, joystick-controlled star movement, volume control, OLED instructions, and final music playback.
+
+## 9. What We Learned
+
+Working with a physical device was more complicated than we initially expected. Our early prototypes focused on Pygame and a browser interface, where positions, colors, and behavior could be changed quickly in software. Once we moved to a physical Christmas tree, every interaction also depended on component dimensions, wiring space, power, mounting, and material strength. This change helped us understand why physical prototyping and repeated measurement are essential parts of interaction design.
+
+The enclosure required much more iteration than we expected. We needed to account for the Raspberry Pi, Qwiic boards, connectors, wires, screws, spacers, OLED, joystick, rotary encoder, speaker opening, sensor placement, and the way a user reaches each control. Several laser-cut pieces had to be revised after we tested them with the real components. We learned to measure the actual hardware rather than relying only on nominal dimensions and to leave clearance for cables and assembly.
+
+We also learned that sensor readings are strongly affected by physical placement and the surrounding environment. The APDS-9960 needed a clear view of the Santa figure and a threshold that worked under changing room conditions. The joystick required a center dead zone, and the servo needed a restricted motion range to avoid jitter and mechanical stress. Testing each component separately before combining everything made debugging much more manageable.
+
+Another major lesson was the importance of clear instructions and immediate feedback. During development, people did not always know whether Santa had been detected, which button should be pressed next, or when the star had reached the correct position. The OLED prompts, illuminated buttons, note sounds, and completion message helped make the sequence understandable without requiring a team member to explain every step.
+
+We are still thinking about how to balance digital information with physical interaction. Instructor feedback helped us recognize that the browser prototype depended too heavily on a screen. In the final version, the OLED provides only short instructions, while the meaningful actions happen through placing Santa, pressing ornaments, moving the joystick, turning the encoder, watching the star move, and hearing the music. The result is not perfect, but it is much closer to the tangible and exploratory experience we wanted to create.
+
+Overall, we are satisfied with how the project developed from a visual piano into a physical Christmas music tree. The final design preserves the original relationship between music, color, and interaction while giving users a clearer physical goal and a more rewarding completion sequence.
+
+
+## 10. Team Contributions
+
+| Team member | Main contributions |
+| --- | --- |
+| **Yilin Wu (`yw2895`)** | Raspberry Pi integration, four-button input and musical-note logic, audio playback, hardware testing, debugging, documentation, and final presentation preparation. |
+| **Bowei Huang (`bh654`)** | Interaction flow, OLED feedback, joystick and servo-controlled star integration, visual design, physical layout, testing, documentation, and final presentation preparation. |
+| **Shenye Wang (`sw2486`)** | APDS-9960 sensor integration, rotary encoder and volume control, laser cutting, 3D printing, enclosure assembly, component mounting, testing, documentation, and final presentation preparation. |
+| **All team members** | Project concept, redesign decisions, wiring, software–hardware integration, fabrication, playtesting, troubleshooting, final documentation, and demonstration. |
+
