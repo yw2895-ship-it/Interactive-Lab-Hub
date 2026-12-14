@@ -165,13 +165,21 @@ The redesign connects digital logic to visible physical feedback. Each stage has
 
 With more time, we would add automatic sensor calibration, smoother servo movement, clearer engraved control labels, improved cable management, and additional musical sequences. We would also conduct more playtesting with users unfamiliar with the project and use their feedback to refine the OLED instructions and physical affordances.
 
-## 8. Final Demonstration Video
+## 5. Final Demonstration Video
 
-**Video link:** [ChromaKeys final demonstration](https://youtu.be/peXTJU50uk4)
+https://github.com/user-attachments/assets/8f1550ce-f9d3-4e90-ad9f-9f720b71ab6c
+
+
+This video records a participant using the physical prototype. The test helped us observe whether the user could understand the OLED instructions, repeat the four-note sequence, operate the joystick, and position the star.
+
+
+https://github.com/user-attachments/assets/43b26cd2-1236-4edc-8f18-1302062f3ffd
+
 
 The video demonstrates the finished physical interaction, including Santa detection, the four-note memory sequence, illuminated button feedback, joystick-controlled star movement, volume control, OLED instructions, and final music playback.
 
-## 9. What We Learned
+
+## 6. What We Learned
 
 Working with a physical device was more complicated than we initially expected. Our early prototypes focused on Pygame and a browser interface, where positions, colors, and behavior could be changed quickly in software. Once we moved to a physical Christmas tree, every interaction also depended on component dimensions, wiring space, power, mounting, and material strength. This change helped us understand why physical prototyping and repeated measurement are essential parts of interaction design.
 
@@ -186,7 +194,7 @@ We are still thinking about how to balance digital information with physical int
 Overall, we are satisfied with how the project developed from a visual piano into a physical Christmas music tree. The final design preserves the original relationship between music, color, and interaction while giving users a clearer physical goal and a more rewarding completion sequence.
 
 
-## 10. Team Contributions
+## 7. Team Contributions
 
 | Team member | Main contributions |
 | --- | --- |
