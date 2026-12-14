@@ -1,7 +1,7 @@
 # ChromaKeys — Interactive Christmas Music Tree
 
 **Team:** Visual Piano Team  
-**Members:** Yilin Wu (`yw2895`) https://github.com/yw2895-ship-it/Interactive-Lab-Hub/final-project/README.md
+**Members:** Yilin Wu (`yw2895`) https://github.com/yw2895-ship-it/Interactive-Lab-Hub/blob/Fall2026/final-project/README.md
 
 Bowei Huang (`bh654`) https://github.com/bh654-dev/Interactive-Lab-Hub/blob/Fall2026/final-project/README.md
 
