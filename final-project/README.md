@@ -121,7 +121,7 @@ This structure prevents accidental inputs from skipping the activity and makes t
 
 ## 3. How to Run
 
-The main program is [`chromakeys_final.py`](src/chromakeys_final.py).
+The main program is [`chromakeys_final.py`](chromakeys_final.py).
 
 ### Hardware Setup
 
