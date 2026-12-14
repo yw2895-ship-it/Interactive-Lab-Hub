@@ -146,67 +146,7 @@ This structure prevents accidental inputs from skipping the activity and makes t
 6. Place Santa on the marked position and follow the OLED instructions.
 
 
-## 3. Documentation of the design process
 
-See [`docs/DESIGN_PROCESS.md`](docs/DESIGN_PROCESS.md) for the design history, major changes, testing observations, and decisions.
-
-### Main design changes
-
-1. **Visual piano:** The first prototype used seven keyboard keys, Pygame graphics, colors, and short notes.
-2. **Browser holiday scenes:** The second prototype connected Raspberry Pi sensors to a browser interface and played three Christmas songs.
-3. **Physical redesign:** Instructor feedback indicated that the experience depended too heavily on the screen. We replaced the browser as the main interaction with a laser-cut tree, illuminated ornament buttons, a removable Santa figure, a moving star, and physical audio controls.
-4. **Final musical-memory experience:** The OLED became a small instruction display, while the meaningful actions happen through physical objects and controls.
-
-### Fabrication
-
-The tree uses two laser-cut layers separated by spacers so that buttons, screws, Qwiic cables, and the OLED can fit between the front and back panels. The base uses finger-jointed panels and houses the Raspberry Pi, speaker connection, rotary encoder, joystick wiring, and sensor cables. The star is attached to a 9 g servo, and Santa is a small 3D-printed removable object.
-
-Add final photographs here before submission:
-
-```markdown
-![Finished ChromaKeys tree](docs/images/finished-tree.jpg)
-![Internal wiring](docs/images/internal-wiring.jpg)
-![User testing the project](docs/images/user-test.jpg)
-```
-
-## 4. Archive and recreation guide
-
-- [`docs/BUILD_AND_RECREATE.md`](docs/BUILD_AND_RECREATE.md): complete assembly and software checklist.
-- [`docs/BOM.md`](docs/BOM.md): bill of materials and connection notes.
-- [`outputs/`](outputs/): Python prototypes and hardware tests.
-- [`laser_cut/`](laser_cut/): SVG patterns for the tree, enclosure, star, and nameplate.
-- [`3d_print/`](3d_print/): OpenSCAD and STL files for Santa.
-
-### Important code note
-
-The files currently archived in `outputs/` include the early visual-piano program, the browser-interface prototype, and the standalone servo/joystick test. Before final submission, copy the **final integrated Raspberry Pi program** from the Pi into `src/chromakeys_final.py` and copy the final audio file into `audio/`. Do not submit only the early browser prototype as the final code.
-
-## 5. Testing plan
-
-The video must show a complete, uninterrupted test:
-
-1. Power on or reset the project.
-2. Show the OLED asking for Santa.
-3. Place Santa and show that it is detected.
-4. Show the four-button sequence.
-5. Demonstrate at least one correct button response and, if useful, one incorrect response.
-6. Complete the four-note sequence.
-7. Move the star with the joystick.
-8. Show the completion message and final song playback.
-9. Turn the encoder to demonstrate volume adjustment.
-
-## 6. User testing
-
-The final documentation should include at least one test with someone who is not on the project team. During the test, the participant should receive only the instructions shown on the OLED. Record whether the participant can:
-
-- understand where to place Santa;
-- repeat the displayed four-button sequence;
-- recognize correct and incorrect button feedback;
-- understand that the joystick controls the star;
-- discover the rotary encoder's volume function;
-- complete the activity without verbal help.
-
-After testing, replace this paragraph with the participant's observations, any confusion they experienced, and the changes made in response. Do not report a test that has not actually been conducted.
 
 ## 7. Reflection
 
