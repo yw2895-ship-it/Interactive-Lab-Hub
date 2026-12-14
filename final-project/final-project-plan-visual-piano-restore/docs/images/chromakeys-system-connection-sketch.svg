@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#c94b43"/></marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3779b8"/></marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7652a8"/></marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3a8a62"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#283832" flood-opacity=".13"/></filter>
+    <style>
+      .title{font:700 30px Arial,sans-serif;fill:#173c34}.subtitle{font:16px Arial,sans-serif;fill:#596862}
+      .label{font:700 18px Arial,sans-serif;fill:#203d36}.small{font:14px Arial,sans-serif;fill:#596862}
+      .box{fill:#fffdf7;stroke:#294e44;stroke-width:2.4;rx:15;filter:url(#shadow)}
+      .device{fill:#f8f3e8;stroke:#7d8c83;stroke-width:1.8;rx:12}
+      .wire{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:5}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#f4f0e7"/>
+  <path d="M0 112 C280 73 470 131 720 87 S1020 64 1200 105" fill="none" stroke="#d8c99e" stroke-width="3" stroke-dasharray="4 12"/>
+  <text x="54" y="52" class="title">ChromaKeys Hardware Connection Sketch</text>
+  <text x="54" y="79" class="subtitle">Qwiic devices share the I²C bus; the speaker and servo connect separately to the Raspberry Pi.</text>
+
+  <rect x="45" y="125" width="390" height="560" class="box"/>
+  <text x="70" y="162" class="label">QWIIC / I²C CHAIN</text>
+  <text x="70" y="184" class="small">Daisy-chain with Qwiic cables</text>
+  <path d="M390 219 L390 605" class="wire" stroke="#c94b43"/>
+
+  <g>
+    <rect x="72" y="205" width="285" height="64" class="device"/><text x="94" y="234" class="label">Four Qwiic Buttons</text><text x="94" y="254" class="small">four musical note inputs</text><path d="M357 237 H390" class="wire" stroke="#c94b43"/>
+    <rect x="72" y="290" width="285" height="64" class="device"/><text x="94" y="319" class="label">Qwiic OLED</text><text x="94" y="339" class="small">instructions and note sequence</text><path d="M357 322 H390" class="wire" stroke="#c94b43"/>
+    <rect x="72" y="375" width="285" height="64" class="device"/><text x="94" y="404" class="label">SparkFun Qwiic Joystick</text><text x="94" y="424" class="small">moves the servo-driven star</text><path d="M357 407 H390" class="wire" stroke="#c94b43"/>
+    <rect x="72" y="460" width="285" height="64" class="device"/><text x="94" y="489" class="label">Qwiic Rotary Encoder</text><text x="94" y="509" class="small">controls speaker volume</text><path d="M357 492 H390" class="wire" stroke="#c94b43"/>
+    <rect x="72" y="545" width="285" height="75" class="device"/><text x="94" y="575" class="label">APDS-9960 Sensor</text><text x="94" y="596" class="small">detects Santa / proximity</text><path d="M357 582 H390" class="wire" stroke="#c94b43"/>
+  </g>
+
+  <path d="M390 407 H520" class="wire" stroke="#c94b43" marker-end="url(#arrow-red)"/>
+  <text x="425" y="392" class="small">SDA · SCL · 3.3 V · GND</text>
+
+  <rect x="535" y="270" width="250" height="275" class="box"/>
+  <rect x="563" y="305" width="194" height="164" rx="12" fill="#4d915c" stroke="#255338" stroke-width="3"/>
+  <rect x="585" y="326" width="91" height="60" rx="5" fill="#dbe7db" stroke="#255338" stroke-width="2"/>
+  <circle cx="700" cy="345" r="13" fill="#d9c76d"/><circle cx="735" cy="345" r="13" fill="#d9c76d"/>
+  <g fill="#e8d98e"><circle cx="579" cy="423" r="4"/><circle cx="596" cy="423" r="4"/><circle cx="613" cy="423" r="4"/><circle cx="630" cy="423" r="4"/><circle cx="647" cy="423" r="4"/><circle cx="664" cy="423" r="4"/><circle cx="681" cy="423" r="4"/><circle cx="698" cy="423" r="4"/><circle cx="715" cy="423" r="4"/><circle cx="732" cy="423" r="4"/></g>
+  <text x="660" y="503" text-anchor="middle" class="label">Raspberry Pi</text>
+  <text x="660" y="526" text-anchor="middle" class="small">main controller</text>
+
+  <rect x="900" y="145" width="245" height="145" class="box"/>
+  <path d="M947 190 H984 L1024 164 V272 L984 246 H947 Z" fill="#477fad" stroke="#27577d" stroke-width="3"/>
+  <path d="M1038 191 Q1071 208 1038 225 M1052 176 Q1104 208 1052 240" fill="none" stroke="#3779b8" stroke-width="5" stroke-linecap="round"/>
+  <text x="1090" y="195" text-anchor="middle" class="label">USB</text><text x="1090" y="218" text-anchor="middle" class="label">Speaker</text>
+  <path d="M785 329 C840 329 845 217 900 217" class="wire" stroke="#3779b8" marker-end="url(#arrow-blue)"/>
+  <text x="808" y="286" class="small">USB audio</text>
+
+  <rect x="900" y="352" width="245" height="164" class="box"/>
+  <rect x="938" y="417" width="70" height="62" rx="8" fill="#477fc0" stroke="#294d77" stroke-width="3"/>
+  <circle cx="973" cy="448" r="14" fill="#f3f0df" stroke="#294d77" stroke-width="3"/>
+  <path d="M973 434 L1027 390" stroke="#7652a8" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="1040,366 1049,386 1071,388 1054,402 1059,424 1040,413 1021,424 1026,402 1009,388 1031,386" fill="#e7ba3b" stroke="#9e7622" stroke-width="3"/>
+  <text x="1068" y="454" text-anchor="middle" class="label">Servo-driven</text><text x="1068" y="477" text-anchor="middle" class="label">Star</text>
+  <path d="M785 442 H900" class="wire" stroke="#7652a8" marker-end="url(#arrow-purple)"/>
+  <text x="812" y="426" class="small">GPIO signal</text>
+
+  <rect x="890" y="590" width="265" height="105" class="box"/>
+  <rect x="920" y="620" width="64" height="44" rx="6" fill="#ebddae" stroke="#685f43" stroke-width="2"/>
+  <text x="952" y="649" text-anchor="middle" class="label">5 V</text>
+  <text x="1004" y="628" class="label">External servo power</text><text x="1004" y="652" class="small">recommended for stable motion</text><text x="1004" y="674" class="small">share GND with Raspberry Pi</text>
+  <path d="M951 590 V535 C951 525 965 525 965 516" class="wire" stroke="#3a8a62" marker-end="url(#arrow-green)"/>
+  <path d="M785 535 C825 565 830 680 890 680" fill="none" stroke="#333" stroke-width="3" stroke-dasharray="8 8"/>
+  <text x="804" y="594" class="small">shared ground</text>
+
+  <g transform="translate(470 670)"><line x1="0" y1="0" x2="46" y2="0" stroke="#c94b43" stroke-width="5"/><text x="56" y="5" class="small">Qwiic / I²C</text><line x1="172" y1="0" x2="218" y2="0" stroke="#3779b8" stroke-width="5"/><text x="228" y="5" class="small">USB</text><line x1="291" y1="0" x2="337" y2="0" stroke="#7652a8" stroke-width="5"/><text x="347" y="5" class="small">GPIO</text></g>
+</svg>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600mm" height="390mm" viewBox="0 0 600 390">
+  <!--
+    ChromaKeys double-layer tree, designed for 3 mm plywood/MDF.
+    Overall height: 300 mm including 30 mm mounting tabs.
+    Visible tree: 270 mm. Four button openings: 17 x 14 mm.
+    Four SparkFun Qwiic Button mounting patterns.
+    Each physical button uses only its two upper mounting holes.
+    Horizontal hole spacing: 20.32 mm. Hole diameter: 3.3 mm.
+    Clear gap between front and back panels: 10 mm.
+    The servo must be mounted on the outside rear face because a 9 g servo
+    is thicker than the 10 mm internal gap.
+    Red = cut. Blue = reference/engraving; remove if not wanted.
+  -->
+  <g fill="none" stroke="#ff0000" stroke-width="0.1">
+    <!-- FRONT: width 220 mm, total height 300 mm -->
+    <path id="tree-front" d="M130 10
+      L95 65 L112 65
+      L75 115 L98 115
+      L55 170 L82 170
+      L20 270 L105 270
+      L105 280 L115 280 L115 310 L135 310 L135 280 L145 280 L145 270
+      L240 270 L188 170 L215 170 L172 115 L195 115 L148 65 L165 65 Z"/>
+
+    <!-- Four rectangular button openings, exactly 17 x 14 mm -->
+    <rect x="121.5" y="79" width="17" height="14" rx="1"/>
+    <!-- Left button group moved 13.5 mm toward tree center -->
+    <rect x="96.5" y="137" width="17" height="14" rx="1"/>
+    <rect x="160" y="158" width="17" height="14" rx="1"/>
+    <rect x="121.5" y="215" width="17" height="14" rx="1"/>
+
+    <!-- Qwiic Button 1: two upper mounting holes -->
+    <circle cx="119.84" cy="75.84" r="1.65"/>
+    <circle cx="140.16" cy="75.84" r="1.65"/>
+
+    <!-- Qwiic Button 2: center x=105, two upper mounting holes -->
+    <circle cx="94.84" cy="133.84" r="1.65"/>
+    <circle cx="115.16" cy="133.84" r="1.65"/>
+
+    <!-- Qwiic Button 3: two upper mounting holes -->
+    <circle cx="158.34" cy="154.84" r="1.65"/>
+    <circle cx="178.66" cy="154.84" r="1.65"/>
+
+    <!-- Qwiic Button 4: two upper mounting holes -->
+    <circle cx="119.84" cy="211.84" r="1.65"/>
+    <circle cx="140.16" cy="211.84" r="1.65"/>
+
+    <!-- BACK: matching silhouette; no button openings -->
+    <path id="tree-back" d="M410 10
+      L375 65 L392 65
+      L355 115 L378 115
+      L335 170 L362 170
+      L300 270 L385 270
+      L385 280 L395 280 L395 310 L415 310 L415 280 L425 280 L425 270
+      L520 270 L468 170 L495 170 L452 115 L475 115 L428 65 L445 65 Z"/>
+
+    <!-- Adjustable zip-tie slots for one 9 g servo on back panel -->
+    <rect x="386" y="50" width="4" height="30" rx="2"/>
+    <rect x="430" y="50" width="4" height="30" rx="2"/>
+    <rect x="390" y="88" width="40" height="4" rx="2"/>
+    <!-- Servo/wiring pass-through -->
+    <rect x="401" y="245" width="18" height="10" rx="2"/>
+
+    <!-- Eight 10 mm deep spacers; install perpendicular between panels -->
+    <rect x="20" y="335" width="10" height="20" rx="1"/>
+    <rect x="40" y="335" width="10" height="20" rx="1"/>
+    <rect x="60" y="335" width="10" height="20" rx="1"/>
+    <rect x="80" y="335" width="10" height="20" rx="1"/>
+    <rect x="100" y="335" width="10" height="20" rx="1"/>
+    <rect x="120" y="335" width="10" height="20" rx="1"/>
+    <rect x="140" y="335" width="10" height="20" rx="1"/>
+    <rect x="160" y="335" width="10" height="20" rx="1"/>
+
+    <!-- Fit-test coupon: cut this before the full tree -->
+    <rect x="360" y="330" width="170" height="45" rx="2"/>
+    <rect x="375" y="344" width="17" height="14" rx="1"/>
+    <rect x="415" y="343.9" width="17.2" height="14.2" rx="1"/>
+    <rect x="455" y="343.8" width="17.4" height="14.4" rx="1"/>
+    <!-- 3.3 mm screw-hole fit test -->
+    <circle cx="500" cy="351" r="1.65"/>
+  </g>
+
+  <g fill="#0066cc" font-family="Arial, sans-serif" font-size="7">
+    <text x="20" y="7">FRONT — 300 mm / Qwiic Button screw patterns</text>
+    <text x="300" y="7">BACK — servo mounting slots</text>
+    <text x="20" y="329">10 x 20 mm SPACERS — install edge-on for a 10 mm clear gap</text>
+    <text x="360" y="326">BUTTON FIT TEST — cut first</text>
+    <text x="373" y="368">17x14</text>
+    <text x="411" y="368">17.2x14.2</text>
+    <text x="451" y="368">17.4x14.4</text>
+  </g>
+</svg>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700mm" height="570mm" viewBox="0 0 700 570">
+  <!--
+    ChromaKeys base for chromakeys_tree_300mm_double.svg
+    FINAL HOT-GLUE VERSION: APDS-9960 window added; all module
+    tie-down slots removed
+    because the electronics will be attached with hot glue.
+    Material: 3 mm plywood/MDF
+    Finished outside size: approximately 320 W x 200 D x 110 H mm
+    Red hairlines are CUT paths. This file contains no engraving labels.
+    Construction: glued butt joints with internal corner braces.
+  -->
+  <g fill="none" stroke="#ff0000" stroke-width="0.1">
+
+    <!-- FRONT PANEL: 320 x 110 mm -->
+    <rect x="10" y="10" width="320" height="110"/>
+
+    <!-- Speaker grille: 45 holes, 3 mm diameter -->
+    <g>
+      <circle cx="47" cy="42" r="1.5"/><circle cx="57" cy="42" r="1.5"/><circle cx="67" cy="42" r="1.5"/><circle cx="77" cy="42" r="1.5"/><circle cx="87" cy="42" r="1.5"/>
+      <circle cx="37" cy="52" r="1.5"/><circle cx="47" cy="52" r="1.5"/><circle cx="57" cy="52" r="1.5"/><circle cx="67" cy="52" r="1.5"/><circle cx="77" cy="52" r="1.5"/><circle cx="87" cy="52" r="1.5"/><circle cx="97" cy="52" r="1.5"/>
+      <circle cx="27" cy="62" r="1.5"/><circle cx="37" cy="62" r="1.5"/><circle cx="47" cy="62" r="1.5"/><circle cx="57" cy="62" r="1.5"/><circle cx="67" cy="62" r="1.5"/><circle cx="77" cy="62" r="1.5"/><circle cx="87" cy="62" r="1.5"/><circle cx="97" cy="62" r="1.5"/><circle cx="107" cy="62" r="1.5"/>
+      <circle cx="27" cy="72" r="1.5"/><circle cx="37" cy="72" r="1.5"/><circle cx="47" cy="72" r="1.5"/><circle cx="57" cy="72" r="1.5"/><circle cx="67" cy="72" r="1.5"/><circle cx="77" cy="72" r="1.5"/><circle cx="87" cy="72" r="1.5"/><circle cx="97" cy="72" r="1.5"/><circle cx="107" cy="72" r="1.5"/>
+      <circle cx="37" cy="82" r="1.5"/><circle cx="47" cy="82" r="1.5"/><circle cx="57" cy="82" r="1.5"/><circle cx="67" cy="82" r="1.5"/><circle cx="77" cy="82" r="1.5"/><circle cx="87" cy="82" r="1.5"/><circle cx="97" cy="82" r="1.5"/>
+      <circle cx="47" cy="92" r="1.5"/><circle cx="57" cy="92" r="1.5"/><circle cx="67" cy="92" r="1.5"/><circle cx="77" cy="92" r="1.5"/><circle cx="87" cy="92" r="1.5"/>
+    </g>
+
+    <!-- Rotary encoder opening: requested 13 x 13 mm -->
+    <rect x="267" y="58.5" width="13" height="13" rx="1"/>
+
+    <!-- BACK PANEL: 320 x 110 mm -->
+    <rect x="360" y="10" width="320" height="110"/>
+    <!-- USB/power cable access -->
+    <rect x="380" y="56" width="30" height="16" rx="2"/>
+    <!-- Ventilation slots -->
+    <rect x="435" y="37" width="55" height="5" rx="2.5"/>
+    <rect x="435" y="52" width="55" height="5" rx="2.5"/>
+    <rect x="435" y="67" width="55" height="5" rx="2.5"/>
+    <rect x="435" y="82" width="55" height="5" rx="2.5"/>
+    <rect x="520" y="37" width="55" height="5" rx="2.5"/>
+    <rect x="520" y="52" width="55" height="5" rx="2.5"/>
+    <rect x="520" y="67" width="55" height="5" rx="2.5"/>
+    <rect x="520" y="82" width="55" height="5" rx="2.5"/>
+
+    <!-- TOP PANEL: 320 x 200 mm -->
+    <rect x="10" y="145" width="320" height="200"/>
+
+    <!-- Double-tree mounting slots. Same X, 30 mm front-to-back spacing. -->
+    <!-- Slot clearance is 20.4 x 3.2 mm for nominal 20 x 3 mm tabs. -->
+    <rect x="159.8" y="222" width="20.4" height="3.2" rx="0.3"/>
+    <rect x="159.8" y="252" width="20.4" height="3.2" rx="0.3"/>
+
+    <!-- Joystick module opening on top-right: 25 x 25 mm -->
+    <rect x="268" y="233" width="25" height="25" rx="2"/>
+
+    <!-- Tree/button/servo wiring opening, hidden between tree layers -->
+    <rect x="183" y="233" width="22" height="12" rx="2"/>
+
+    <!-- APDS-9960 proximity sensor window, positioned left of the tree -->
+    <!-- Mount the board below the top panel with its black sensor facing upward. -->
+    <rect x="85" y="233" width="10" height="10" rx="1"/>
+    <!-- BOTTOM PANEL: 314 x 194 mm; fits inside the four walls -->
+    <rect x="365" y="145" width="314" height="194"/>
+
+    <!-- Raspberry Pi mounting pattern, 58 x 49 mm; verify your Pi/case before drilling -->
+    <circle cx="445" cy="210" r="1.5"/>
+    <circle cx="503" cy="210" r="1.5"/>
+    <circle cx="445" cy="259" r="1.5"/>
+    <circle cx="503" cy="259" r="1.5"/>
+
+    <!-- LEFT and RIGHT SIDE PANELS: 194 x 110 mm -->
+    <!-- They fit between the 3 mm front and back panels. -->
+    <rect x="10" y="375" width="194" height="110"/>
+    <rect x="224" y="375" width="194" height="110"/>
+    <rect x="35" y="423" width="50" height="6" rx="3"/>
+    <rect x="249" y="423" width="50" height="6" rx="3"/>
+
+    <!-- Internal corner braces: glue two at each inside corner -->
+    <path d="M450 375 H480 V405 Z"/>
+    <path d="M490 375 H520 V405 Z"/>
+    <path d="M530 375 H560 V405 Z"/>
+    <path d="M570 375 H600 V405 Z"/>
+    <path d="M450 415 H480 V445 Z"/>
+    <path d="M490 415 H520 V445 Z"/>
+    <path d="M530 415 H560 V445 Z"/>
+    <path d="M570 415 H600 V445 Z"/>
+
+    <!-- Hardware fit-test coupon: cut before the full base -->
+    <rect x="10" y="515" width="260" height="45" rx="2"/>
+    <rect x="25" y="528" width="20" height="3"/>
+    <rect x="60" y="527.9" width="20.2" height="3.2"/>
+    <rect x="95" y="527.8" width="20.4" height="3.4"/>
+    <rect x="135" y="525" width="25" height="25" rx="2"/>
+    <rect x="180" y="531" width="13" height="13" rx="1"/>
+    <circle cx="225" cy="537.5" r="1.5"/>
+    <rect x="240" y="532.5" width="10" height="10" rx="1"/>
+  </g>
+</svg>
