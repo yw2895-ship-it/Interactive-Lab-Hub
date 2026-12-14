@@ -9,6 +9,12 @@ ChromaKeys is a tabletop interactive Christmas tree that turns a short musical-m
 
 This repository contains the project plan, code prototypes, laser-cut patterns, 3D-print files, fabrication notes, and the final video checklist needed to reproduce the project.
 
+
+## Interaction Storyboard
+
+<img width="1536" height="1024" alt="storyboard" src="https://github.com/user-attachments/assets/fbd74d7e-46ed-4a1e-b928-bec818f71cf2" />
+
+
 ## Final interaction
 
 1. The OLED asks the user to place Santa on the marked area.
