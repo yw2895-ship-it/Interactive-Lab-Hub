@@ -119,7 +119,7 @@ WAIT_FOR_SANTA → SHOW_SEQUENCE → USER_INPUT → MOVE_STAR → COMPLETE
 
 This structure prevents accidental inputs from skipping the activity and makes the OLED prompts correspond to the current physical action.
 
-### How to run the project
+## 3. How to run the project
 
 1. Connect the four Qwiic Buttons, OLED, APDS-9960, joystick, rotary encoder, servo, and USB speaker to the Raspberry Pi.
 2. Power the servo from a regulated 5 V supply and connect the servo ground to Raspberry Pi ground.
@@ -146,9 +146,7 @@ This structure prevents accidental inputs from skipping the activity and makes t
 6. Place Santa on the marked position and follow the OLED instructions.
 
 
-
-
-## 7. Reflection
+## 4. Reflection
 
 ### What worked well
 
