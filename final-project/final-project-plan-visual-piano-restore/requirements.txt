@@ -1,7 +1,0 @@
-Flask
-pygame
-gpiozero
-sparkfun-qwiic-joystick
-adafruit-blinka
-adafruit-circuitpython-seesaw
-adafruit-circuitpython-vcnl4040
