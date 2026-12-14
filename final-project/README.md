@@ -138,7 +138,6 @@ This structure prevents accidental inputs from skipping the activity and makes t
 
 6. Place Santa on the marked position and follow the OLED instructions.
 
-Detailed wiring, calibration, and assembly information is in [`docs/BUILD_AND_RECREATE.md`](docs/BUILD_AND_RECREATE.md).
 
 ## 3. Documentation of the design process
 
