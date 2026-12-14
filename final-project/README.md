@@ -68,7 +68,7 @@ Team responsibilities and final contributions are documented in the **Team Contr
 - [Integrated Qwiic wiring test](docs/images/process/06-integrated-qwiic-bench-test.jpg)
 - [3 mm sheet material for the tree, enclosure, and star](laser_cut/README.md)
 - Screws, spacers, hot glue, paint, and decorative paper
-- 3D-printed Santa figure
+- [3D-printed Santa figure](3d_printer/Santa_75mm.stl)
 
 
 ## 2. Functioning project
